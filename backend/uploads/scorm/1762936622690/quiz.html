@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiz - LMS-AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;}</style>
+</head>
+<body class="bg-white text-gray-800">
+  <header class="bg-white border-b">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <a href="index.html" class="text-2xl font-bold text-blue-600">LMS-AI</a>
+        <span class="text-sm text-gray-500">Hệ thống học tập trực tuyến</span>
+      </div>
+      <nav class="space-x-4 text-gray-700">
+        <a href="index.html" class="hover:text-blue-600">Trang chủ</a>
+        <a href="courses.html" class="hover:text-blue-600">Khóa học</a>
+        <a href="chat.html" class="hover:text-blue-600">AI Tutor</a>
+        <a href="reports.html" class="hover:text-blue-600">Báo cáo</a>
+        <a href="login.html" class="hover:text-blue-600">Đăng nhập</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container mx-auto px-4 py-8">
+<div class="max-w-3xl mx-auto space-y-8">
+
+  <!-- Student Quiz Section -->
+  <section class="bg-white border rounded-lg p-6 shadow-sm">
+    <h2 class="text-xl font-semibold text-blue-600">Quiz: HTML cơ bản</h2>
+    <form id="quizForm" class="mt-4 space-y-4">
+      <div>
+        <div class="font-medium">1. Thẻ dùng để tạo tiêu đề là?</div>
+        <div class="mt-2 space-y-2 text-sm text-gray-700">
+          <label class="block"><input type="radio" name="q1" value="h1" /> &lt;h1&gt;</label>
+          <label class="block"><input type="radio" name="q1" value="p" /> &lt;p&gt;</label>
+          <label class="block"><input type="radio" name="q1" value="div" /> &lt;div&gt;</label>
+        </div>
+      </div>
+      <div><button class="px-4 py-2 bg-blue-600 text-white rounded">Nộp bài</button></div>
+    </form>
+    <p class="mt-3 text-xs text-gray-500">* Học sinh làm quiz — dữ liệu gửi tới /api/quiz/submit</p>
+  </section>
+
+  <hr class="border-gray-200">
+
+  <!-- Teacher Section -->
+  <section class="bg-white border rounded-lg p-6 shadow-sm">
+    <h2 class="text-xl font-semibold text-blue-600">Quản lý Quiz (Dành cho giáo viên)</h2>
+    <p class="text-sm text-gray-600 mt-1">Chọn cách tạo quiz: thủ công hoặc bằng AI</p>
+
+    <div class="grid md:grid-cols-2 gap-6 mt-4">
+      
+      <!-- Manual creation -->
+      <div>
+        <h3 class="font-semibold mb-2">📝 Tạo quiz thủ công</h3>
+        <form id="manualQuizForm" class="space-y-3">
+          <input type="text" placeholder="Tiêu đề quiz" class="w-full p-2 border rounded">
+          <input type="file" accept=".pdf,.docx" class="w-full p-2 border rounded">
+          <textarea placeholder="Hoặc nhập câu hỏi trực tiếp..." class="w-full p-2 border rounded h-32"></textarea>
+          <button class="px-4 py-2 bg-blue-600 text-white rounded">Tải lên quiz</button>
+        </form>
+        <p class="mt-2 text-xs text-gray-500">* Gọi /api/quiz/manual-upload để lưu quiz từ file hoặc text</p>
+      </div>
+
+      <!-- AI creation -->
+      <div>
+        <h3 class="font-semibold mb-2">🤖 Tạo quiz bằng AI</h3>
+        <form id="aiQuizForm" class="space-y-3">
+          <textarea id="lessonContent" placeholder="Dán nội dung bài học ở đây..." class="w-full p-2 border rounded h-32"></textarea>
+          <button class="px-4 py-2 bg-blue-600 text-white rounded">Gọi AI tạo quiz</button>
+        </form>
+        <div id="aiQuizPreview" class="mt-3 text-sm text-gray-700"></div>
+        <p class="mt-2 text-xs text-gray-500">* Backend gọi OpenAI API -> sinh câu hỏi trắc nghiệm tự động</p>
+      </div>
+
+    </div>
+  </section>
+</div>
+</main>
+  <footer class="border-t mt-8">
+    <div class="container mx-auto px-4 py-6 text-center text-sm text-gray-500">
+      © 2025 LMS-AI — Được tạo cho đồ án tốt nghiệp
+    </div>
+  </footer>
+</body>
+</html>
